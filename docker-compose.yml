@@ -1,0 +1,36 @@
+services:
+  projects-api:
+    image: registry.rongma.com/public/projects-api:v1.0.0
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config.yaml:/app/config.yaml
+    environment:
+      - TZ=Asia/Shanghai
+    restart: always
+  projects-web:
+    image: registry.rongma.com/public/projects-web:v1.0.0
+    ports:
+      - "80:80"
+    environment:
+      - TZ=Asia/Shanghai
+      - VITE_API_BASE_URL=""
+    restart: always
+    depends_on:
+      - projects-api
+      - mongo
+  mongo:
+    image: registry.rongma.tech/private/mongo:v7.0.7
+    container_name: mongo
+    hostname: mongo
+    restart: always
+    ports:
+      - 27017:27017
+    environment:
+      - TZ=Asia/Shanghai
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=rm@123
+    command: --auth
+    volumes:
+      - /etc/localtime:/etc/localtime
+      - ./mongodb/data:/data/db

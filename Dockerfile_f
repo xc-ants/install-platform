@@ -1,0 +1,10 @@
+FROM registry.rongma.tech/system/nginx:1.21.6-alpine as runner
+
+# 替换镜像内的nginx配置
+COPY ./default.conf   /etc/nginx/conf.d/
+
+WORKDIR /usr/share/nginx/html
+
+COPY ./dist .
+
+EXPOSE 80
